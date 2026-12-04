@@ -27,9 +27,26 @@ db.exec(`
                 )
             ),
         feedback TEXT DEFAULT '',
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
 `);
+
+// Add updated_at if it does not exist
+const columns = db.pragma("table_info(submissions)");
+
+if (!columns.some(column => column.name === "updated_at")) {
+    db.exec(`
+        ALTER TABLE submissions
+        ADD COLUMN updated_at DATETIME
+    `);
+
+    db.exec(`
+        UPDATE submissions
+        SET updated_at = created_at
+        WHERE updated_at IS NULL
+    `);
+}
 
 console.log("SQLite database connected successfully!");
 console.log("Submissions table created successfully!");
