@@ -8,10 +8,14 @@ const dbPath = path.join(__dirname, "submissions.db");
 // Connect to SQLite
 const db = new Database(dbPath);
 
-// Enable foreign keys
+// Database configuration
+db.pragma("busy_timeout = 5000");
 db.pragma("foreign_keys = ON");
 
-// Create submissions table
+// ========================================
+// 1. CREATE SUBMISSIONS TABLE
+// ========================================
+
 db.exec(`
     CREATE TABLE IF NOT EXISTS submissions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -29,26 +33,55 @@ db.exec(`
         feedback TEXT DEFAULT '',
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
-    )
+    );
 `);
 
-// Add updated_at if it does not exist
+// Add updated_at column if it does not exist
 const columns = db.pragma("table_info(submissions)");
 
 if (!columns.some(column => column.name === "updated_at")) {
     db.exec(`
         ALTER TABLE submissions
-        ADD COLUMN updated_at DATETIME
+        ADD COLUMN updated_at DATETIME;
     `);
 
     db.exec(`
         UPDATE submissions
         SET updated_at = created_at
-        WHERE updated_at IS NULL
+        WHERE updated_at IS NULL;
     `);
 }
 
+// ========================================
+// 2. CREATE USERS TABLE
+// ========================================
+
+db.exec(`
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        full_name TEXT NOT NULL,
+        email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+        password_hash TEXT NOT NULL,
+
+        role TEXT NOT NULL
+            CHECK (role IN ('developer', 'reviewer')),
+
+        account_status TEXT NOT NULL DEFAULT 'active'
+            CHECK (
+                account_status IN (
+                    'pending',
+                    'active',
+                    'rejected'
+                )
+            ),
+
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+`);
+
 console.log("SQLite database connected successfully!");
 console.log("Submissions table created successfully!");
+console.log("Users table created successfully!");
 
 module.exports = db;

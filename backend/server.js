@@ -1,11 +1,13 @@
-
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
 
+
 // Import SQLite database
 const db = require("./database/db");
 const submissionRoutes = require("./routes/submissionRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 
 // Initialize Express
@@ -19,6 +21,7 @@ app.use(express.json());
 // Serve frontend files
 app.use(express.static(path.join(__dirname, "../frontend")));
 app.use("/api/submissions", submissionRoutes);
+app.use("/api/auth", authRoutes);
 
 // Health check API
 app.get("/api/health", (req, res) => {
