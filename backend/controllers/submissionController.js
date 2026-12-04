@@ -119,16 +119,29 @@ function reviewSubmission(req, res) {
             });
         }
 
-        const finalFeedback =
-            typeof feedback === "string" ? feedback.trim() : "";
+        // Update status while preserving previous feedback
+if (status === "Changes Requested") {
 
-        db.prepare(`
-            UPDATE submissions
-            SET status = ?,
-                feedback = ?,
-                updated_at = CURRENT_TIMESTAMP
-            WHERE id = ?
-        `).run(status, finalFeedback, submissionId);
+    // Save new reviewer feedback
+    db.prepare(`
+        UPDATE submissions
+        SET status = ?,
+            feedback = ?,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = ?
+    `).run(status, feedback.trim(), submissionId);
+
+} else {
+
+    // Approve submission without deleting previous feedback
+    db.prepare(`
+        UPDATE submissions
+        SET status = ?,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = ?
+    `).run(status, submissionId);
+
+}
 
         const updatedSubmission = db.prepare(
             "SELECT * FROM submissions WHERE id = ?"
