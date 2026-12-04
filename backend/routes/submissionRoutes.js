@@ -3,13 +3,17 @@ const router = express.Router();
 
 const {
     createSubmission,
-    getSubmissions
+    getSubmissions,
+    reviewSubmission
 } = require("../controllers/submissionController");
 
-// Create a new submission
+// API 1: Create submission
 router.post("/", createSubmission);
 
-// Get all submissions
+// API 2: Get all submissions
 router.get("/", getSubmissions);
+
+// API 3: Review submission
+router.patch("/:id/review", reviewSubmission);
 
 module.exports = router;

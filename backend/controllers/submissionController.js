@@ -75,8 +75,83 @@ function getSubmissions(req, res) {
         });
     }
 }
+// Review a submission
+function reviewSubmission(req, res) {
+    const submissionId = Number(req.params.id);
+    const { status, feedback } = req.body;
+
+    // Validate ID
+    if (!Number.isInteger(submissionId) || submissionId <= 0) {
+        return res.status(400).json({
+            success: false,
+            message: "Invalid submission ID."
+        });
+    }
+
+    // Validate status
+    if (!["Approved", "Changes Requested"].includes(status)) {
+        return res.status(400).json({
+            success: false,
+            message: "Invalid review status."
+        });
+    }
+
+    // Feedback is compulsory for change requests
+    if (
+        status === "Changes Requested" &&
+        (typeof feedback !== "string" || !feedback.trim())
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: "Feedback is required when requesting changes."
+        });
+    }
+
+    try {
+        const submission = db.prepare(
+            "SELECT * FROM submissions WHERE id = ?"
+        ).get(submissionId);
+
+        if (!submission) {
+            return res.status(404).json({
+                success: false,
+                message: "Submission not found."
+            });
+        }
+
+        const finalFeedback =
+            typeof feedback === "string" ? feedback.trim() : "";
+
+        db.prepare(`
+            UPDATE submissions
+            SET status = ?,
+                feedback = ?,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE id = ?
+        `).run(status, finalFeedback, submissionId);
+
+        const updatedSubmission = db.prepare(
+            "SELECT * FROM submissions WHERE id = ?"
+        ).get(submissionId);
+
+        return res.status(200).json({
+            success: true,
+            message: "Submission reviewed successfully.",
+            data: updatedSubmission
+        });
+
+    } catch (error) {
+        console.error("Review error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to review submission."
+        });
+    }
+}
 
 module.exports = { 
     createSubmission,
-    getSubmissions
+    getSubmissions,
+    reviewSubmission
 };
