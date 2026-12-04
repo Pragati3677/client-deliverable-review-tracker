@@ -1,4 +1,3 @@
-
 const db = require("../database/db");
 const { validateSubmission } = require("../validation");
 
