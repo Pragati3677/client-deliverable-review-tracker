@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Client Deliverable Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Client Deliverable Review Tracker</h1>
+        <p>Administrator Dashboard</p>
+    </header>
+
+    <main class="dashboard-container">
+
+        <div class="dashboard-heading">
+            <div>
+                <h2>Reviewer Registration Requests</h2>
+                <p>Manage reviewer accounts and their access.
+                    <span id="adminEmailLabel" class="signed-in-as"></span></p>
+            </div>
+
+            <button type="button" id="adminLogoutButton">
+                Logout
+            </button>
+        </div>
+
+        <div id="adminStats" class="stats-row"></div>
+
+        <p id="adminDashboardMessage" role="status" aria-live="polite"></p>
+
+        <section class="card">
+            <div class="submission-section-heading">
+                <h3>All Reviewer Accounts</h3>
+                <span class="submission-label">Access Control</span>
+            </div>
+
+            <div class="toolbar">
+                <input
+                    type="search"
+                    id="reviewerSearch"
+                    placeholder="Search by name or email..."
+                    aria-label="Search reviewers"
+                >
+                <div class="filter-tabs" id="reviewerFilters" role="tablist">
+                    <button type="button" class="filter-tab active" data-filter="all">All</button>
+                    <button type="button" class="filter-tab" data-filter="pending">Pending</button>
+                    <button type="button" class="filter-tab" data-filter="active">Active</button>
+                    <button type="button" class="filter-tab" data-filter="rejected">Rejected</button>
+                </div>
+            </div>
+
+            <div id="reviewerList">
+                <p class="loading-message">Loading reviewer requests...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="common.js"></script>
+    <script src="admin-dashboard.js"></script>
+
+</body>
+</html>

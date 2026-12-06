@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Dashboard | Deliverable Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div>
+            <h2>Developer Dashboard</h2>
+            <span id="developerEmailLabel" class="header-sub"></span>
+        </div>
+
+        <button type="button" id="developerLogoutButton">
+            Logout
+        </button>
+    </header>
+
+    <main class="container">
+
+        <div id="developerStats" class="stats-row"></div>
+
+        <section class="card">
+
+            <h1>Submit Your Project</h1>
+
+            <p>Share your project deliverables with the reviewer.</p>
+
+            <form id="submissionForm">
+
+                <label for="projectTitle">Project Title</label>
+                <input
+                    type="text"
+                    id="projectTitle"
+                    placeholder="Enter project title"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="githubUrl">GitHub Repository URL</label>
+                <input
+                    type="url"
+                    id="githubUrl"
+                    placeholder="https://github.com/username/repository"
+                    required
+                >
+
+                <label for="summary">Project Summary</label>
+                <textarea
+                    id="summary"
+                    placeholder="Describe your project..."
+                    maxlength="1000"
+                    required
+                ></textarea>
+                <p class="field-hint char-counter" id="summaryCounter">0 / 1000</p>
+
+                <button type="submit" id="submitButton">
+                    Submit Project
+                </button>
+
+                <p id="formMessage" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+        <section class="card">
+            <h2>My Submissions</h2>
+            <p>Check the review status and feedback for your projects.</p>
+
+            <button type="button" id="loadMySubmissions">
+                Refresh Submissions
+            </button>
+
+            <div id="mySubmissionsList">
+                Your submissions will appear here.
+            </div>
+        </section>
+
+    </main>
+
+    <script src="common.js"></script>
+    <script src="developer-dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Client Deliverable Review Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Client Deliverable Review Tracker</h1>
+        <p>Create Your Account</p>
+    </header>
+
+    <main class="auth-container">
+        <div class="auth-card">
+
+            <h2>Register</h2>
+            <p class="auth-description">
+                Create an account to access the platform.
+            </p>
+
+            <form id="registerForm">
+
+                <label for="fullName">Full Name</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    required
+                    minlength="8"
+                >
+                <p class="field-hint" id="passwordHint">Use at least 8 characters.</p>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <label for="role">Select Your Role</label>
+                <select id="role" required>
+                    <option value="">Select Role</option>
+                    <option value="developer">Developer</option>
+                    <option value="reviewer">Reviewer</option>
+                </select>
+                <p class="field-hint" id="roleHint">
+                    Reviewer accounts must be approved by an administrator before you can log in.
+                </p>
+
+                <button type="submit" id="registerButton">
+                    Create Account
+                </button>
+
+                <p id="registerMessage" role="status" aria-live="polite"></p>
+
+            </form>
+
+            <p class="auth-links">
+                Already have an account? <a href="login.html">Login</a>
+            </p>
+
+            <p class="auth-links">
+                <a href="index.html">Back to Home</a>
+            </p>
+
+        </div>
+    </main>
+
+    <script src="common.js"></script>
+    <script src="register.js"></script>
+
+</body>
+</html>

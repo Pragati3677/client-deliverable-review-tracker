@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Client Deliverable Review Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Client Deliverable Review Tracker</h1>
+        <p>User Login Portal</p>
+    </header>
+
+    <main class="auth-container">
+        <div class="auth-card">
+
+            <h2>Welcome Back!</h2>
+            <p class="auth-description">
+                Login to access your dashboard.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your registered email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="loginButton">
+                    Login
+                </button>
+
+                <p id="loginMessage" role="status" aria-live="polite"></p>
+
+            </form>
+
+            <p class="auth-links">
+                Don't have an account?
+                <a href="register.html">Register Here</a>
+            </p>
+
+            <p class="auth-links">
+                <a href="index.html">Back to Home</a>
+                &nbsp;•&nbsp;
+                <a href="admin-login.html">Admin Login</a>
+            </p>
+
+        </div>
+    </main>
+
+    <script src="common.js"></script>
+    <script src="login.js"></script>
+
+</body>
+</html>

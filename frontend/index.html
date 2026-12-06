@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Submit project deliverables, get reviewer feedback and track approval status in one place.">
+    <title>Client Deliverable Review Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="landing">
+
+    <!-- NAVIGATION -->
+    <nav class="site-nav">
+        <a href="index.html" class="brand">📋 Deliverable Tracker</a>
+
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#roles">Roles</a>
+        </div>
+
+        <div class="nav-actions" id="navGuest">
+            <a href="login.html" class="nav-link-btn">Login</a>
+            <a href="register.html" class="nav-cta">Get Started</a>
+        </div>
+
+        <div class="nav-actions" id="navUser" hidden>
+            <a href="#" class="nav-cta" id="navDashboardLink">Go to Dashboard</a>
+            <button type="button" id="landingLogoutButton" class="nav-link-btn">Logout</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="hero-tag">Built for client project reviews</span>
+            <h1>Submit. Review. <span>Approve.</span></h1>
+            <p>
+                One simple workspace where developers submit project deliverables,
+                reviewers give clear feedback, and everyone can see the approval
+                status in real time.
+            </p>
+
+            <div class="hero-actions" id="heroGuest">
+                <a href="register.html" class="btn-hero primary">Create Free Account</a>
+                <a href="login.html" class="btn-hero secondary">Login</a>
+            </div>
+
+            <div class="hero-actions" id="heroUser" hidden>
+                <a href="#" class="btn-hero primary" id="heroDashboardLink">Open My Dashboard</a>
+            </div>
+
+            <p class="hero-note" id="welcomeNote"></p>
+        </div>
+
+        <!-- Visual: sample workflow card -->
+        <div class="hero-visual" aria-hidden="true">
+            <div class="mock-card">
+                <div class="card-top">
+                    <h4>E-Commerce Website</h4>
+                    <span class="badge badge-warning">Pending</span>
+                </div>
+                <p>Summary: Product catalogue, cart and checkout flow.</p>
+                <p class="mock-link">Open GitHub Repository</p>
+            </div>
+            <div class="mock-card offset">
+                <div class="card-top">
+                    <h4>Inventory API</h4>
+                    <span class="badge badge-orange">Changes Requested</span>
+                </div>
+                <p class="feedback-text">Feedback: Please add input validation.</p>
+            </div>
+            <div class="mock-card">
+                <div class="card-top">
+                    <h4>Mobile Dashboard</h4>
+                    <span class="badge badge-success">Approved</span>
+                </div>
+                <p>Reviewed and approved by the reviewer.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+        <h2 class="section-title">Everything you need to review deliverables</h2>
+        <p class="section-sub">No spreadsheets, no endless email threads.</p>
+
+        <div class="feature-grid">
+            <div class="feature">
+                <div class="feature-icon">🚀</div>
+                <h3>Easy Submissions</h3>
+                <p>Developers share a title, GitHub repository and summary in under a minute.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💬</div>
+                <h3>Clear Feedback</h3>
+                <p>Reviewers request changes with written feedback that appears on the project.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">✅</div>
+                <h3>Live Status</h3>
+                <p>Pending, Changes Requested or Approved: the status is always up to date.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔎</div>
+                <h3>Search &amp; Filter</h3>
+                <p>Reviewers find any project instantly by title, summary or status.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🛡️</div>
+                <h3>Admin Control</h3>
+                <p>Administrators approve or reject reviewer accounts before they get access.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔐</div>
+                <h3>Secure Access</h3>
+                <p>Role-based login keeps each user inside the right dashboard.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section alt" id="how-it-works">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-sub">Three simple steps from submission to approval.</p>
+
+        <div class="steps">
+            <div class="step">
+                <span class="step-number">1</span>
+                <h3>Register</h3>
+                <p>Create a Developer or Reviewer account. Reviewers are approved by an admin.</p>
+            </div>
+            <div class="step">
+                <span class="step-number">2</span>
+                <h3>Submit &amp; Review</h3>
+                <p>Developers submit projects. Reviewers open the repository and evaluate it.</p>
+            </div>
+            <div class="step">
+                <span class="step-number">3</span>
+                <h3>Approve or Improve</h3>
+                <p>Approve the project, or send feedback so the developer can improve it.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROLES -->
+    <section class="section" id="roles">
+        <h2 class="section-title">Choose your role</h2>
+        <p class="section-sub">Each role gets its own dashboard.</p>
+
+        <div class="role-grid">
+            <div class="role-card">
+                <div class="feature-icon">👨‍💻</div>
+                <h3>Developer</h3>
+                <p>Submit projects, track review status and read reviewer feedback.</p>
+                <a href="register.html" class="btn-hero primary small">Register as Developer</a>
+            </div>
+            <div class="role-card">
+                <div class="feature-icon">🧑‍⚖️</div>
+                <h3>Reviewer</h3>
+                <p>Review submissions, approve work or request changes with feedback.</p>
+                <a href="register.html" class="btn-hero primary small">Register as Reviewer</a>
+            </div>
+            <div class="role-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Administrator</h3>
+                <p>Approve or reject reviewer registration requests.</p>
+                <a href="admin-login.html" class="btn-hero secondary small">Admin Login</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CALL TO ACTION -->
+    <section class="cta-band">
+        <h2>Ready to streamline your reviews?</h2>
+        <p>Create your account and submit your first project today.</p>
+        <a href="register.html" class="btn-hero light">Get Started</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>&copy; <span id="footerYear"></span> Client Deliverable Review Tracker</p>
+        <p>
+            <a href="login.html">Login</a> &bull;
+            <a href="register.html">Register</a> &bull;
+            <a href="admin-login.html">Admin</a>
+        </p>
+    </footer>
+
+    <script src="common.js"></script>
+    <script src="landing.js"></script>
+
+</body>
+</html>

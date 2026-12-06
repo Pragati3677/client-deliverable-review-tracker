@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reviewer Dashboard | Deliverable Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="reviewer-header-content">
+            <div>
+                <h1>Deliverable Tracker</h1>
+                <p>Reviewer Dashboard</p>
+            </div>
+
+            <span class="reviewer-role-badge">Reviewer Portal<span id="reviewerEmailLabel" class="header-sub"></span></span>
+        </div>
+    </header>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-container">
+
+        <div class="dashboard-heading">
+            <div>
+                <h2>Project Submissions</h2>
+                <p>Review and manage developer project deliverables.</p>
+            </div>
+
+            <button
+                type="button"
+                id="reviewerLogoutButton"
+                class="reviewer-logout-button">
+                Logout
+            </button>
+        </div>
+
+        <div id="reviewerStats" class="stats-row"></div>
+
+        <!-- STATUS MESSAGE -->
+        <p id="reviewerMessage" role="status" aria-live="polite"></p>
+
+        <!-- PROJECT SUBMISSIONS -->
+        <section class="card reviewer-submissions-section">
+
+            <div class="submission-section-heading">
+                <h3>All Submissions</h3>
+                <span class="submission-label">Project Review</span>
+            </div>
+
+            <div class="toolbar">
+                <input
+                    type="search"
+                    id="submissionSearch"
+                    placeholder="Search by project, developer or summary..."
+                    aria-label="Search submissions"
+                >
+                <select id="statusFilter" aria-label="Filter by status">
+                    <option value="all">All statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Changes Requested">Changes Requested</option>
+                    <option value="Approved">Approved</option>
+                </select>
+                <button type="button" id="refreshSubmissionsButton" class="btn btn-secondary">
+                    Refresh
+                </button>
+            </div>
+
+            <div id="reviewerSubmissionList">
+                <p class="loading-message">Loading submissions...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =================================
+         REQUEST CHANGES FEEDBACK MODAL
+    ================================== -->
+
+    <div
+        id="feedbackModal"
+        class="feedback-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="feedbackModalTitle"
+        aria-hidden="true">
+
+        <div class="feedback-modal-content">
+
+            <div class="feedback-modal-header">
+                <div>
+                    <h2 id="feedbackModalTitle">Request Changes</h2>
+
+                    <p>
+                        Provide feedback to help the developer
+                        improve the project.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="closeFeedbackButton"
+                    class="feedback-close-button"
+                    aria-label="Close feedback popup">
+                    &times;
+                </button>
+            </div>
+
+            <label for="feedbackInput">Your Feedback</label>
+
+            <textarea
+                id="feedbackInput"
+                placeholder="Explain what changes are required..."
+                rows="5"
+                maxlength="1000"
+                required></textarea>
+
+            <p id="feedbackError" class="feedback-error" role="alert"></p>
+
+            <div class="feedback-modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelFeedbackButton"
+                    class="feedback-cancel-button">
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    id="submitFeedbackButton"
+                    class="feedback-submit-button">
+                    Submit Feedback
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =================================
+         APPROVE PROJECT CONFIRMATION MODAL
+    ================================== -->
+
+    <div
+        id="approvalModal"
+        class="feedback-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="approvalModalTitle"
+        aria-hidden="true">
+
+        <div class="feedback-modal-content">
+
+            <div class="feedback-modal-header">
+                <div>
+                    <h2 id="approvalModalTitle">Approve Project</h2>
+
+                    <p>
+                        Are you sure you want to approve this project?
+                        The developer will be notified of the approval
+                        through the updated submission status.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="closeApprovalButton"
+                    class="feedback-close-button"
+                    aria-label="Close approval popup">
+                    &times;
+                </button>
+            </div>
+
+            <div class="feedback-modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelApprovalButton"
+                    class="feedback-cancel-button">
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    id="confirmApprovalButton"
+                    class="feedback-submit-button">
+                    Yes, Approve
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="common.js"></script>
+    <script src="reviewer-dashboard.js"></script>
+
+</body>
+</html>
