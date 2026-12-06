@@ -4,9 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node backend/server.js",
-    "dev": "nodemon backend/server.js"
-  },
+  "start": "node backend/server.js",
+  "dev": "nodemon backend/server.js"
+},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Pragati3677/client-deliverable-review-tracker.git"
