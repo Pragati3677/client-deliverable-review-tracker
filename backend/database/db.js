@@ -31,6 +31,7 @@ db.exec(`
                 )
             ),
         feedback TEXT DEFAULT '',
+        developer_id INTEGER,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
@@ -51,6 +52,19 @@ if (!columns.some(column => column.name === "updated_at")) {
         WHERE updated_at IS NULL;
     `);
 }
+
+// Add developer_id column (project owner) to older databases
+if (!db.pragma("table_info(submissions)").some(column => column.name === "developer_id")) {
+    db.exec(`
+        ALTER TABLE submissions
+        ADD COLUMN developer_id INTEGER;
+    `);
+}
+
+db.exec(`
+    CREATE INDEX IF NOT EXISTS idx_submissions_developer
+    ON submissions (developer_id);
+`);
 
 // ========================================
 // 2. CREATE USERS TABLE

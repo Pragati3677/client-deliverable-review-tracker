@@ -21,14 +21,16 @@ function createSubmission(req, res) {
     try {
         const statement = db.prepare(`
             INSERT INTO submissions
-            (project_title, github_url, summary)
-            VALUES (?, ?, ?)
+            (project_title, github_url, summary, developer_id)
+            VALUES (?, ?, ?, ?)
         `);
 
+        // The owner always comes from the verified login token
         const result = statement.run(
             projectTitle.trim(),
             githubUrl.trim(),
-            summary.trim()
+            summary.trim(),
+            req.user.id
         );
 
         const submission = db.prepare(`
@@ -50,14 +52,29 @@ function createSubmission(req, res) {
         });
     }
 }
-// Get all submissions
+// Get submissions
+// Developer -> only their own projects. Reviewer -> every project.
 function getSubmissions(req, res) {
     try {
-        const submissions = db.prepare(`
-            SELECT *
-            FROM submissions
-            ORDER BY created_at DESC
-        `).all();
+        const baseQuery = `
+            SELECT
+                s.*,
+                u.full_name AS developer_name,
+                u.email AS developer_email
+            FROM submissions s
+            LEFT JOIN users u ON u.id = s.developer_id
+        `;
+
+        const submissions = req.user.role === "developer"
+            ? db.prepare(`
+                ${baseQuery}
+                WHERE s.developer_id = ?
+                ORDER BY s.created_at DESC, s.id DESC
+            `).all(req.user.id)
+            : db.prepare(`
+                ${baseQuery}
+                ORDER BY s.created_at DESC, s.id DESC
+            `).all();
 
         return res.status(200).json({
             success: true,
