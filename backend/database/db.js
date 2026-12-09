@@ -3,7 +3,9 @@ const Database = require("better-sqlite3");
 const path = require("path");
 
 // Database file location
-const dbPath = path.join(__dirname, "submissions.db");
+// Use Render persistent disk when DB_PATH is configured.
+// Otherwise, use the local database file.
+const dbPath = process.env.DB_PATH || path.join(__dirname, "submissions.db");
 
 // Connect to SQLite
 const db = new Database(dbPath);
